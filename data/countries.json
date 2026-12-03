@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24",
+ "updated": "2026-12-03",
  "source": "ADAC (adac.de) – Maut & Vignette, Reiseziele/Fahrzeug, Tanken & Laden",
  "countries": {
   "DE": {
@@ -12,11 +12,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.94,
+     "price": 1.84,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.18,
+     "price": 2.08,
      "currency": "EUR"
     }
    },
@@ -64,11 +64,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.61,
+     "price": 1.57,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.04,
+     "price": 1.99,
      "currency": "EUR"
     }
    },
@@ -299,11 +299,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 2.09,
+     "price": 2.07,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.5,
+     "price": 2.51,
      "currency": "EUR"
     }
    },
@@ -398,13 +398,6 @@
     {
      "label": "Jahres-Vignette",
      "days": 365,
-     "price": 44.5,
-     "currency": "EUR",
-     "year": 2026
-    },
-    {
-     "label": "Jahres-Vignette",
-     "days": 365,
      "price": 45.0,
      "currency": "EUR",
      "year": 2027
@@ -426,11 +419,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 2.05,
+     "price": 2.0,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.12,
+     "price": 2.1,
      "currency": "EUR"
     }
    },
@@ -580,11 +573,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.97,
+     "price": 1.94,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.21,
+     "price": 2.2,
      "currency": "EUR"
     }
    },
@@ -746,11 +739,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.62,
+     "price": 1.56,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.84,
+     "price": 1.79,
      "currency": "EUR"
     }
    },
@@ -773,11 +766,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.89,
+     "price": 1.86,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.08,
+     "price": 2.04,
      "currency": "EUR"
     }
    },
@@ -831,11 +824,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 2.15,
+     "price": 2.1,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.29,
+     "price": 2.22,
      "currency": "EUR"
     }
    },
@@ -865,11 +858,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.78,
+     "price": 1.72,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.28,
+     "price": 2.21,
      "currency": "EUR"
     }
    },
@@ -898,11 +891,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.6,
+     "price": 1.56,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.99,
+     "price": 1.9,
      "currency": "EUR"
     }
    },
@@ -928,7 +921,7 @@
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.37,
+     "price": 2.34,
      "currency": "EUR"
     }
    },
@@ -964,11 +957,11 @@
    },
    "fuel": {
     "Diesel": {
-     "price": 1.68,
+     "price": 1.63,
      "currency": "EUR"
     },
     "Benzin": {
-     "price": 1.35,
+     "price": 1.31,
      "currency": "EUR"
     }
    },
@@ -991,11 +984,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.61,
+     "price": 1.57,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.82,
+     "price": 1.78,
      "currency": "EUR"
     }
    },
@@ -1046,11 +1039,11 @@
    },
    "fuel": {
     "Diesel": {
-     "price": 1.89,
+     "price": 1.85,
      "currency": "EUR"
     },
     "Benzin": {
-     "price": 1.62,
+     "price": 1.57,
      "currency": "EUR"
     }
    },
@@ -1102,11 +1095,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.63,
+     "price": 1.56,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.92,
+     "price": 1.86,
      "currency": "EUR"
     }
    },
@@ -1165,11 +1158,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.57,
+     "price": 1.48,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.9,
+     "price": 1.83,
      "currency": "EUR"
     }
    },
@@ -1233,11 +1226,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.67,
+     "price": 1.62,
      "currency": "EUR"
     },
     "Diesel (Eurodizel)": {
-     "price": 1.97,
+     "price": 1.95,
      "currency": "EUR"
     }
    },
@@ -1284,7 +1277,7 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.76,
+     "price": 1.74,
      "currency": "EUR"
     },
     "Diesel": {
@@ -1380,11 +1373,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.97,
+     "price": 1.92,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.04,
+     "price": 2.0,
      "currency": "EUR"
     }
    },
@@ -1443,7 +1436,7 @@
      "name": "einfache Fahrt",
      "price": 25.0,
      "currency": "EUR",
-     "group": "Brücke Giurgiu (RO) - Ruse (BG)"
+     "group": "Flussfähren"
     },
     {
      "name": "einfache Fahrt",
@@ -1525,16 +1518,10 @@
      "group": "Fahrzeugklassen"
     },
     {
-     "name": "Kategorie C",
-     "price": 3.5,
-     "currency": "EUR",
-     "group": "Fahrzeugklassen"
-    },
-    {
      "name": "einfache Fahrt",
      "price": 6.0,
      "currency": "EUR",
-     "group": "Fahrzeugklassen"
+     "group": "Vignette"
     },
     {
      "name": "einfache Fahrt",
@@ -1558,7 +1545,7 @@
      "name": "einfache Fahrt",
      "price": 25.0,
      "currency": "EUR",
-     "group": "Brücke Giurgiu (RO) - Ruse (BG)"
+     "group": "Flussfähren"
     },
     {
      "name": "einfache Fahrt",
@@ -1577,29 +1564,29 @@
     {
      "label": "10 Tage",
      "days": 10,
-     "price": 6.0,
-     "currency": "EUR",
+     "price": 30.0,
+     "currency": "RON",
      "year": null
     },
     {
      "label": "30 Tage",
      "days": 30,
-     "price": 9.5,
-     "currency": "EUR",
+     "price": 48.0,
+     "currency": "RON",
      "year": null
     },
     {
      "label": "60 Tage",
      "days": 60,
-     "price": 15.0,
-     "currency": "EUR",
+     "price": 76.0,
+     "currency": "RON",
      "year": null
     },
     {
      "label": "12 Monate",
      "days": 365,
-     "price": 50.0,
-     "currency": "EUR",
+     "price": 254.0,
+     "currency": "RON",
      "year": null
     }
    ],
@@ -1670,11 +1657,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.29,
+     "price": 1.23,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.72,
+     "price": 1.6,
      "currency": "EUR"
     }
    },
@@ -1692,11 +1679,11 @@
    "speed": {},
    "fuel": {
     "Benzin": {
-     "price": 2.01,
+     "price": 1.93,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.36,
+     "price": 2.31,
      "currency": "EUR"
     }
    },
@@ -1846,11 +1833,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 2.5,
+     "price": 2.4,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.53,
+     "price": 2.44,
      "currency": "EUR"
     }
    },
@@ -1879,11 +1866,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.41,
+     "price": 1.36,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 1.91,
+     "price": 1.81,
      "currency": "EUR"
     }
    },
@@ -1930,11 +1917,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 2.2,
+     "price": 2.01,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.56,
+     "price": 2.39,
      "currency": "EUR"
     }
    },
@@ -1989,11 +1976,11 @@
    },
    "fuel": {
     "Benzin": {
-     "price": 1.76,
+     "price": 1.72,
      "currency": "EUR"
     },
     "Diesel": {
-     "price": 2.17,
+     "price": 2.15,
      "currency": "EUR"
     }
    },

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-24",
+ "updated": "2026-12-03",
  "info": "Pkw bis 3,5 t, Quelle ADAC (automatisch monatlich aktualisiert). 'verified=false' = nur manuell gepflegt – vor der Fahrt prüfen.",
  "countries": {
   "AT": {
@@ -284,7 +284,7 @@
   },
   "RO": {
    "name": "Rumänien",
-   "currency": "EUR",
+   "currency": "RON",
    "verified": true,
    "url": "https://www.roviniete.ro/",
    "extra": "Rovinieta – Preis abhängig von der Euro-Norm, bitte prüfen.",
@@ -292,28 +292,28 @@
     {
      "days": 10,
      "label": "10 Tage",
-     "price": 6.0,
+     "price": 30.0,
      "from": "2000-01-01",
      "to": "2099-12-31"
     },
     {
      "days": 30,
      "label": "30 Tage",
-     "price": 9.5,
+     "price": 48.0,
      "from": "2000-01-01",
      "to": "2099-12-31"
     },
     {
      "days": 60,
      "label": "60 Tage",
-     "price": 15.0,
+     "price": 76.0,
      "from": "2000-01-01",
      "to": "2099-12-31"
     },
     {
      "days": 365,
      "label": "12 Monate",
-     "price": 50.0,
+     "price": 254.0,
      "from": "2000-01-01",
      "to": "2099-12-31"
     }
