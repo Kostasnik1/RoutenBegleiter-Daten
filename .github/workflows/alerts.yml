@@ -1,0 +1,29 @@
+name: Unwetterwarnungen (MeteoAlarm)
+
+# Vorgefilterte Warnungen je Land (alerts-<land>.json.gz): die Original-Feeds sind bis ~15 MB groß, die App lädt nur diese kleinen Dateien.
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: alerts, cancel-in-progress: false }
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Warnungen holen
+        run: python tools/build_alerts.py out
+      - name: Ins Release "data"
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view data >/dev/null 2>&1 || gh release create data --title "Daten" --notes "Automatisch erzeugte Daten für die App RoutenBegleiter"
+          gh release upload data out/* --clobber
