@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Länder ohne amtliche Einzelpreise (Westbalkan, Türkei, Moldau): Landesdurchschnitt in Euro (cenoskop.si, wöchentlich)
-plus die Tankstellen aus OpenStreetMap.
+Länder ohne amtliche Einzelpreise (Griechenland, Bulgarien, Westbalkan, Türkei, Moldau): Landesdurchschnitt in Euro
+(cenoskop.si, wöchentlich) plus die Tankstellen aus OpenStreetMap. In Griechenland und der Türkei statt des
+Landeswerts der Preis der Region (fuel_regional.py).
 
   avg-fuel.json        {"updated","source","prices":{"MK":{"e5":1.36,"diesel":1.43,"date":"2026-12-12"}, ...}}
   fuel-<ISO>.json.gz   dasselbe Format wie fuel_packs.py; jede Tankstelle trägt den Landesdurchschnitt, Zeitstempel leer
@@ -10,7 +11,7 @@ Aufruf: python tools/fuel_average.py <ausgabeordner>
 """
 import datetime, gzip, html, json, os, re, sys, time, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import guard
+import fuel_regional, guard
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -18,7 +19,7 @@ UA = "RoutenBegleiter-Daten (github.com/Kostasnik1/RoutenBegleiter-Daten)"
 PRICES_URL = "https://cenoskop.si/fuel-prices-in-europe/"
 SOURCE = "Landesdurchschnitt laut cenoskop.si; Tankstellen © OpenStreetMap-Mitwirkende"
 COUNTRIES = {"Albania": "AL", "Bosnia and Herzegovina": "BA", "Kosovo": "XK", "Moldova": "MD", "Montenegro": "ME",
-             "North Macedonia": "MK", "Serbia": "RS", "Turkey": "TR"}
+             "North Macedonia": "MK", "Serbia": "RS", "Turkey": "TR", "Greece": "GR", "Bulgaria": "BG"}
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 
@@ -100,14 +101,31 @@ def main(dst):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     json.dump({"updated": now, "source": SOURCE, "prices": prices},
               open(os.path.join(dst, "avg-fuel.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    regional, regions = {}, {}
+    try:
+        regions = fuel_regional.load_regions()
+    except Exception as e:
+        print(f"Regionsgrenzen fehlen – {e}", flush=True)
+    for iso, load in (("GR", lambda: fuel_regional.greece(get, datetime.date.today())),
+                      ("TR", lambda: fuel_regional.turkey(get, datetime.date.today(), regions))):
+        try:
+            regional[iso] = load()
+        except Exception as e:            # Quelle weg: dieses Land behält den Landesdurchschnitt
+            print(f"{iso}: keine Regionalpreise – {e}", flush=True)
     for iso, price in prices.items():
         r = rows(iso, stations(iso), price)
+        source = SOURCE
+        if iso in regional:
+            n = fuel_regional.apply(iso, r, regional[iso], regions)
+            print(f"{iso}: {n} von {len(r)} Tankstellen mit Regionalpreis", flush=True)
+            if n:
+                source = fuel_regional.SOURCE[iso]
         ok, msg = guard.plausible(f"fuel-{iso}.json.gz", len(r), lambda d: len(d.get("s", [])))
         if len(r) < 50 or not ok:
             print(f"{iso}: nur {len(r)} Tankstellen ({msg}) – Paket nicht ersetzt", flush=True)
             continue
         with gzip.open(os.path.join(dst, f"fuel-{iso}.json.gz"), "wt", encoding="utf-8") as g:
-            json.dump({"country": iso, "updated": now, "source": SOURCE, "s": r}, g, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"country": iso, "updated": now, "source": source, "s": r}, g, ensure_ascii=False, separators=(",", ":"))
         print(f"{iso}: {len(r)} Tankstellen", flush=True)
         time.sleep(10)                    # Overpass schonen
 
