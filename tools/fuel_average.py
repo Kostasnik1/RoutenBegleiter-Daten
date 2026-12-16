@@ -58,7 +58,7 @@ def parse_prices(page, today):
         if (today - date).days > 21:      # veraltet: lieber keinen Preis als einen alten
             continue
         e5, diesel = euro(cells[1]), euro(cells[3])
-        if e5 or diesel:
+        if e5 and diesel:
             out[COUNTRIES[cells[0]]] = {"e5": e5, "diesel": diesel, "date": date.isoformat()}
     return out
 
