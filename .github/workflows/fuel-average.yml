@@ -1,0 +1,26 @@
+name: Spritpreise Durchschnitt
+
+# Täglich: Landesdurchschnitt (Euro) + OSM-Tankstellen für Länder ohne amtliche Einzelpreise (Westbalkan, Türkei, Moldau).
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: fuel-average, cancel-in-progress: false }
+
+jobs:
+  fuel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: tools }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Preise und Tankstellen holen
+        run: python tools/fuel_average.py out
+      - name: Ins Release "data"
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release upload data out/* --clobber
