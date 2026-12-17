@@ -116,10 +116,13 @@ def main(dst):
         r = rows(iso, stations(iso), price)
         source = SOURCE
         if iso in regional:
-            n = fuel_regional.apply(iso, r, regional[iso], regions)
-            print(f"{iso}: {n} von {len(r)} Tankstellen mit Regionalpreis", flush=True)
-            if n:
-                source = fuel_regional.SOURCE[iso]
+            try:
+                n = fuel_regional.apply(iso, r, regional[iso], regions)
+                print(f"{iso}: {n} von {len(r)} Tankstellen mit Regionalpreis", flush=True)
+                if n:
+                    source = fuel_regional.SOURCE[iso]
+            except Exception as e:  # das Paket bleibt, nur ohne (alle) Regionalpreise
+                print(f"{iso}: Regionalpreise nicht zugeordnet – {e}", flush=True)
         ok, msg = guard.plausible(f"fuel-{iso}.json.gz", len(r), lambda d: len(d.get("s", [])))
         if len(r) < 50 or not ok:
             print(f"{iso}: nur {len(r)} Tankstellen ({msg}) – Paket nicht ersetzt", flush=True)

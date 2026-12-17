@@ -1,6 +1,6 @@
 name: Spritpreise Durchschnitt
 
-# Täglich: Landesdurchschnitt (Euro) + OSM-Tankstellen für Länder ohne amtliche Einzelpreise (Westbalkan, Türkei, Moldau).
+# Täglich: Landesdurchschnitt (Euro) + OSM-Tankstellen für Länder ohne amtliche Einzelpreise (Westbalkan, Griechenland, Bulgarien, Türkei, Moldau; GR/TR je Region).
 on:
   schedule:
     - cron: "17 4 * * *"

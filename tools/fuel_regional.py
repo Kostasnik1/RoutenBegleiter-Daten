@@ -52,6 +52,8 @@ def greece(get, today):
             p = (round(sum(e5) / len(e5), 3), round(sum(diesel) / len(diesel), 3))
             if ok(p[0]) and ok(p[1]):
                 out[nuts] = p
+    if missing := [n for n in GR_AREAS if n not in out]:
+        print("GR ohne Regionalpreis:", " ".join(missing), flush=True)
     if len(out) < 45:
         raise RuntimeError(f"Griechenland: nur {len(out)} Gebiete gelesen")
     return out
@@ -69,9 +71,9 @@ def turkey(get, today, regions):
     if len(head) < 3 or "KURSUNSUZ 95" not in head[1] or "DIESEL" not in head[2]:
         raise RuntimeError(f"Türkei: Spalten der Preisliste geändert {head}")
     for name, body in re.findall(r'data-disctrict-name="([^"]+)">(.*?)</tr>', page, flags=re.S):
-        v = re.findall(r'<span class="with-tax">\s*([\d.]+)', body)
+        v = re.findall(r'<span class="with-tax">\s*([\d.,]+)', body)
         if len(v) >= 2:
-            e5, diesel = round(float(v[0]) / rate, 3), round(float(v[1]) / rate, 3)
+            e5, diesel = round(float(v[0].replace(",", ".")) / rate, 3), round(float(v[1].replace(",", ".")) / rate, 3)
             if ok(e5) and ok(diesel):
                 rows[plain(name)] = (e5, diesel)
     rows.setdefault("AFYONKARAHISAR", rows.get("AFYON"))
